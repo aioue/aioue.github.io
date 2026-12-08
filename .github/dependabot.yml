@@ -1,5 +1,10 @@
 version: 2
 
+# bot-pr-merge.yml merges minor and patch PRs once CI builds the site; majors
+# stay for review. The cooldown makes a release survive a few days before it is
+# proposed: most compromised packages are pulled within that window. Security
+# updates ignore it.
+
 updates:
   - package-ecosystem: bundler
     directory: /
@@ -7,6 +12,10 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-patch-days: 3
+      semver-major-days: 14
     groups:
       github-pages:
         patterns:
@@ -21,3 +30,8 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
