@@ -142,4 +142,65 @@ code.highlighter-rouge {
   display: block;
 }
 
+// Apps link in the header: an icon, sized like the theme toggle's.
+.site-nav .nav-icon {
+  display: inline-flex;
+  align-items: center;
+  color: $text-color;
 
+  svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+  }
+
+  &:hover {
+    color: $link-hover-color;
+  }
+}
+
+// /apps/: one row per app, thumbnail left.
+.app-list {
+  list-style: none;
+  margin: 0;
+}
+
+.app {
+  display: flex;
+  gap: $spacing-unit * 0.75;
+  align-items: flex-start;
+  padding: $spacing-unit * 0.75 0;
+  border-top: 1px solid $border-color-01;
+
+  &:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25em;
+  }
+
+  p {
+    margin-bottom: 0.4em;
+  }
+}
+
+.app-thumb {
+  flex: none;
+}
+
+.app-thumb img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 18px;
+  border: 1px solid $border-color-01;
+}
+
+.app-links {
+  font-size: 0.9rem;
+}

@@ -1,0 +1,12 @@
+# Apps on GitHub Pages, listed at /apps/ (apps.markdown). One entry per app; image is a square icon
+# or a screenshot, shown as a thumbnail.
+- name: Phone Mic
+  url: https://aioue.net/adb-phone-mic/
+  repo: https://github.com/aioue/adb-phone-mic
+  image: https://aioue.net/adb-phone-mic/img/app-icon.png
+  description: macOS menu bar app that turns each adb-connected Android phone into its own Mac microphone, over USB or Wi-Fi, with RNNoise noise suppression.
+- name: A/B Switcher
+  url: https://aioue.net/ab-switcher/
+  repo: https://github.com/aioue/ab-switcher
+  image: https://aioue.net/ab-switcher/docs/screenshot.png
+  description: "Compare mixes in the browser: synced playback, instant A/B switching, loudness match, blind mode and spectrum views. One HTML file."
