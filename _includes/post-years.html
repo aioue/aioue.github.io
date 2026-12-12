@@ -1,0 +1,26 @@
+{%- comment -%}
+  Posts grouped by year, newest first. With min=N, whole years are shown until at least N posts
+  are listed; the remaining years become links to the archive. Without min, every year is shown.
+{%- endcomment -%}
+{%- assign visible = site.posts | where_exp: "p", "p.hidden != true" -%}
+{%- assign years = visible | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- assign shown = 0 -%}
+{%- assign older = "" -%}
+{%- for year in years -%}
+  {%- if include.min and shown >= include.min -%}
+    {%- capture older -%}{{ older }}<a href="{{ '/archive/' | relative_url }}#y{{ year.name }}">{{ year.name }}</a>{%- endcapture -%}
+  {%- else %}
+<section class="post-year" id="y{{ year.name }}">
+  <h2 class="post-year-label">{{ year.name }}</h2>
+  <ol class="post-rows">
+    {%- for post in year.items %}
+    {% include post-row.html post=post %}
+    {%- endfor %}
+  </ol>
+</section>
+    {%- assign shown = shown | plus: year.items.size -%}
+  {%- endif -%}
+{%- endfor %}
+{%- if older != "" %}
+<p class="post-older">Older {{ older }}</p>
+{%- endif %}

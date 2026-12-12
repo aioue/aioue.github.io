@@ -1,6 +1,6 @@
 ---
 layout: page
-title: apps
+title: Apps
 permalink: /apps/
 ---
 

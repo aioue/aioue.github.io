@@ -1,0 +1,17 @@
+{%- assign p = include.post -%}
+{%- assign summary = p.description | default: p.excerpt | strip_html | strip -%}
+{%- assign words = p.content | number_of_words -%}
+{%- assign mins = words | divided_by: 250 -%}
+{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
+<li class="post-row">
+  <div class="post-row-meta">
+    <time class="post-row-date" datetime="{{ p.date | date_to_xmlschema }}">{% include date-ordinal.html date=p.date %}</time>
+    <span class="post-row-mins">{{ mins }} min</span>
+  </div>
+  <div class="post-row-body">
+    <h3 class="post-row-title"><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3>
+    {%- if summary != "" %}
+    <p class="post-row-summary">{{ summary | truncatewords: 40, "..." }}</p>
+    {%- endif %}
+  </div>
+</li>

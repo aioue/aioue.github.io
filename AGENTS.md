@@ -72,6 +72,22 @@ date: '2026-01-29T15:55:00+07:00'  # ICT (Indochina Time, UTC+7)
 
 Categories and tags are optional but encouraged for new posts.
 
+### Charts from tables
+
+Put a kramdown attribute line directly under a Markdown table (no blank line) and `assets/js/charts.js` draws a chart above it on post pages, folding the table into "Show table" underneath. Without JavaScript the table shows as normal.
+
+```markdown
+| State | Plug median |
+|-------|-------------|
+| + WLAN off | 23.6 W |
+| + CPPC Enabled | 25.9 W |
+{: .chart data-value="2" data-highlight="1" data-ref="26" data-ref-label="baseline, ~26 W" data-axis-suffix=" W" data-title="Idle power at the plug"}
+```
+
+- Bars: `data-value` (column to plot, 1-based; labels from column 1 or `data-label`), `data-title`, `data-highlight` (rows drawn in the accent, 1-based, comma separated), `data-skip` (rows to leave out), `data-zero` (cell text that counts as 0, e.g. `flat`), `data-sort` (`desc` or `asc`), `data-ref` and `data-ref-label` (dashed reference line), `data-axis-suffix`
+- Meters: `data-type="meter"` with `data-used`, `data-total` and `data-unit`
+- Rows whose plotted cell has no number are left out. Highlight only the row the paragraph is about; the rest stay grey. Value labels show the cell text as written
+
 ### Content Style
 
 This blog contains **technical notes** - short, practical how-to guides and reference documentation. Posts are typically:
@@ -120,7 +136,11 @@ CI runs `script/check-image-metadata.sh` on every push/PR - commits with metadat
 ## Configuration Notes
 
 - `permalink: pretty` - Clean URLs without `.html` extension (e.g. `/2026/01/29/my-post/`)
-- `minima.show_excerpts: true` in `_config.yml` - Homepage lists each post's `description`, or its excerpt when there is none (see `_layouts/home.html`; uses `site.minima.show_excerpts`, not `site.show_excerpts`)
+- Homepage (`_layouts/home.html`) lists posts by year through `_includes/post-years.html`: whole years until at least 10 posts are shown, then links to `/archive/` (`archive.html`) for older years. Each row (`_includes/post-row.html`) shows the date, title and the post's `description`, or its excerpt when there is none. Posts with `hidden: true` are left out
+- Header tabs (Notes, Apps, About) and the theme toggle are in `_includes/nav-items.html`; footer is `_includes/footer.html`
+- Dates read "1st Oct" through `_includes/date-ordinal.html`; home rows show reading time under the date. Post headers (`_layouts/post.html`) show date, "updated" only when `last_modified_at` differs from the publish day, reading time, Edit on GitHub, then tags
+- Apps page (`apps.markdown`) reads `_data/apps.yml`; thumbnails hosted here go in `ext/apps/` (metadata stripped)
+- Type is Geist with Geist Mono for code and dates, loaded from Google Fonts in `_includes/head.html`. Header, footer and list colours are the `--ui-*` custom properties in `assets/main.scss`, set for forced light, forced dark and the system setting
 - Google Analytics: GA4 (G-QXZ0K52W9G) via custom `_includes/head.html`
 - Comments: Utterances (GitHub issues-based) via custom `_layouts/post.html`
 - Social link: GitHub profile (aioue)

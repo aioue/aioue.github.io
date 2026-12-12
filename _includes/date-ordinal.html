@@ -1,0 +1,8 @@
+{%- comment -%}Day with an ordinal suffix and short month, e.g. "1st Oct". Pass date=...{%- endcomment -%}
+{%- assign od_day = include.date | date: "%-d" | plus: 0 -%}
+{%- assign od_last = od_day | modulo: 10 -%}
+{%- assign od_suffix = "th" -%}
+{%- unless od_day == 11 or od_day == 12 or od_day == 13 -%}
+  {%- if od_last == 1 -%}{%- assign od_suffix = "st" -%}{%- elsif od_last == 2 -%}{%- assign od_suffix = "nd" -%}{%- elsif od_last == 3 -%}{%- assign od_suffix = "rd" -%}{%- endif -%}
+{%- endunless -%}
+{{- od_day }}{{ od_suffix }} {{ include.date | date: "%b" -}}

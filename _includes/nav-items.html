@@ -1,5 +1,11 @@
-<div class="nav-items">
-  <button type="button" class="nav-item theme-toggle" id="theme-toggle" hidden>
+{%- assign tab = "notes" -%}
+{%- if page.url == "/apps/" -%}{%- assign tab = "apps" -%}{%- endif -%}
+{%- if page.url == "/about/" -%}{%- assign tab = "about" -%}{%- endif -%}
+<nav class="tabs" aria-label="Site">
+  <a class="tab{% if tab == 'notes' %} is-active{% endif %}" href="{{ '/' | relative_url }}"{% if tab == 'notes' %} aria-current="page"{% endif %}>Notes</a>
+  <a class="tab{% if tab == 'apps' %} is-active{% endif %}" href="{{ '/apps/' | relative_url }}"{% if tab == 'apps' %} aria-current="page"{% endif %}>Apps</a>
+  <a class="tab{% if tab == 'about' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}"{% if tab == 'about' %} aria-current="page"{% endif %}>About</a>
+  <button type="button" class="theme-toggle" id="theme-toggle" hidden>
     <svg class="theme-toggle-icon theme-toggle-icon--to-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="4"></circle>
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
@@ -8,19 +14,4 @@
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
     </svg>
   </button>
-  <!-- Lucide layout-grid icon (ISC licence, https://lucide.dev/license). -->
-  <a class="nav-item nav-icon" href="{{ '/apps/' | relative_url }}" aria-label="Apps" title="Apps">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect width="7" height="7" x="3" y="3" rx="1"></rect>
-      <rect width="7" height="7" x="14" y="3" rx="1"></rect>
-      <rect width="7" height="7" x="14" y="14" rx="1"></rect>
-      <rect width="7" height="7" x="3" y="14" rx="1"></rect>
-    </svg>
-  </a>
-  {%- for path in include.paths -%}
-  {%- assign hyperpage = site.pages | where: "path", path | first -%}
-  {%- if hyperpage.title %}
-  <a class="nav-item" href="{{ hyperpage.url | relative_url }}">{{ hyperpage.title | escape }}</a>
-  {%- endif -%}
-  {%- endfor %}
-</div>
+</nav>

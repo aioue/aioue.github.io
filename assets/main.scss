@@ -6,116 +6,152 @@
   "minima/initialize"
 ;
 
-.post-navigation {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem 0;
-  margin-top: 2rem;
-  border-top: 1px solid $border-color-01;
-  font-size: 0.9em;
-}
-
-.post-nav-prev,
-.post-nav-next {
-  flex: 1;
-  min-width: 0;
-}
-
-.post-nav-next {
-  text-align: right;
-}
-
-.post-nav-label {
-  display: block;
-  color: $text-color;
-  opacity: 0.6;
-  font-size: 0.85em;
-  margin-bottom: 0.25rem;
-}
-
-// Homepage post list: short plain-text blurbs under each title
-.home .post-list .post-meta {
-  display: block;
-  margin-top: 0.25rem;
-  text-align: right;
-}
-
-.post-snippet {
-  margin: 0.4rem 0 0.15rem;
-  font-size: 0.92em;
-  line-height: 1.45;
-  color: $text-color;
-  opacity: 0.88;
-}
-
-h2[id],
-h3[id],
-h4[id],
-h5[id],
-h6[id] {
-  scroll-margin-top: 1.25rem;
-}
-
-// Match Android/GrapheneOS default sans (Signal UI body text uses sans-serif → Roboto).
-$roboto-stack: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+// Type: Geist for text, Geist Mono for code and dates (loaded in _includes/head.html).
+$geist-stack: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
   Helvetica, Arial, sans-serif;
+$geist-mono-stack: "Geist Mono", ui-monospace, Menlo, Consolas, "Liberation Mono",
+  monospace;
 
-body {
-  font-family: $roboto-stack;
+// Colours for the header, footer and post lists. Same three states as theme-toggle.css:
+// forced light, forced dark, and the system setting when nothing is forced.
+@mixin ui-light {
+  --ui-ink: #111111;
+  --ui-text: #2b2b2b;
+  --ui-mute: #555555;
+  --ui-faint: #6b6b6b;
+  --ui-soft: #e6e6e6;
+  --ui-track: #ededed;
+  --ui-bar: #8a8a8a;
+  --ui-accent: #1e69d8;
 }
 
+@mixin ui-dark {
+  --ui-ink: #ededed;
+  --ui-text: #cfcfcf;
+  --ui-mute: #a3a3a3;
+  --ui-faint: #8a8a8a;
+  --ui-soft: #2a2a2a;
+  --ui-track: #242424;
+  --ui-bar: #8a8a8a;
+  --ui-accent: #6cb0ff;
+}
+
+:root {
+  @include ui-light;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    @include ui-dark;
+  }
+}
+
+html[data-theme="light"] {
+  @include ui-light;
+}
+
+html[data-theme="dark"] {
+  @include ui-dark;
+}
+
+body,
 .site-title,
-.site-nav,
 .page-content,
 .post-meta,
-.post-snippet,
 .post-navigation,
-.footer-col-wrapper {
-  font-family: $roboto-stack;
+.site-footer {
+  font-family: $geist-stack;
 }
 
 code,
 pre,
 .highlight,
 code.highlighter-rouge {
-  font-family: $code-font-family;
+  font-family: $geist-mono-stack;
 }
 
-.site-nav .nav-items {
+// minima's .wrapper clearfix ::after would become a flex item and push the tabs off the edge.
+.header-row::after,
+.footer-row::after {
+  display: none;
+}
+
+// Header: site name left, text tabs right. No hamburger: three tabs fit a 360px screen.
+.site-header {
+  border-top: 0;
+  border-bottom: 1px solid var(--ui-soft);
+  min-height: 0;
+  line-height: 1.2;
+}
+
+.header-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0 $spacing-unit * 0.5;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 
-.site-nav .theme-toggle {
+.site-header .site-title,
+.site-header .site-title:visited {
+  float: none;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ui-mute);
+}
+
+.site-header .site-title:hover {
+  color: var(--ui-ink);
+  text-decoration: none;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 15px;
+}
+
+.tabs .tab,
+.tabs .tab:visited {
+  color: var(--ui-mute);
+  padding: 4px 0 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs .tab:hover {
+  color: var(--ui-ink);
+  text-decoration: none;
+}
+
+.tabs .tab.is-active {
+  color: var(--ui-ink);
+  border-bottom-color: var(--ui-accent);
+}
+
+.tabs .theme-toggle {
   appearance: none;
   background: none;
-  border: none;
+  border: 0;
   margin: 0;
-  padding: 0;
+  padding: 4px 0;
   font: inherit;
-  font-size: inherit;
-  line-height: inherit;
-  color: $text-color;
+  color: var(--ui-mute);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  vertical-align: baseline;
-  // Match .nav-item tap target on small screens without growing the icon box.
-  @include media-query($on-medium) {
-    padding: 5px 0;
-  }
 
   &:hover {
-    color: $link-hover-color;
+    color: var(--ui-ink);
   }
 
   &:focus-visible {
-    outline: 2px solid $link-base-color;
+    outline: 2px solid var(--ui-accent);
     outline-offset: 2px;
   }
 }
@@ -142,21 +178,516 @@ code.highlighter-rouge {
   display: block;
 }
 
-// Apps link in the header: an icon, sized like the theme toggle's.
-.site-nav .nav-icon {
-  display: inline-flex;
+// Home and archive: posts by year, small mono dates in a left column, titles first.
+.post-year {
+  margin-bottom: 28px;
+}
+
+.post-year-label {
+  display: flex;
   align-items: center;
-  color: $text-color;
+  gap: 12px;
+  margin: 0 0 6px;
+  font: 500 13px/1 $geist-mono-stack;
+  letter-spacing: 0;
+  color: var(--ui-faint);
 
-  svg {
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--ui-soft);
+  }
+}
+
+.post-rows {
+  list-style: none;
+  margin: 0;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 12px 0;
+
+  @media (min-width: 560px) {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.post-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font: 400 13px/1.9 $geist-mono-stack;
+  color: var(--ui-faint);
+  white-space: nowrap;
+
+  @media (min-width: 560px) {
     display: block;
-    width: 1em;
-    height: 1em;
+    line-height: 1.5;
+    padding-top: 4px;
+  }
+}
+
+.post-row-date,
+.post-row-mins {
+  display: block;
+}
+
+.post-row-body {
+  min-width: 0;
+}
+
+.post-row-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+
+  a,
+  a:visited {
+    color: var(--ui-ink);
   }
 
-  &:hover {
-    color: $link-hover-color;
+  a:hover {
+    color: var(--ui-accent);
+    text-decoration: none;
   }
+}
+
+.post-row-summary {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ui-mute);
+}
+
+.post-older {
+  font-size: 15px;
+  color: var(--ui-faint);
+
+  a,
+  a:visited {
+    color: var(--ui-mute);
+    margin-left: 10px;
+  }
+
+  a:hover {
+    color: var(--ui-accent);
+    text-decoration: none;
+  }
+}
+
+.archive-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ui-ink);
+  margin-bottom: 24px;
+}
+
+// Footer: tagline and build badge, bottom right, quiet.
+.site-footer {
+  border-top: 1px solid var(--ui-soft);
+  padding: 18px 0 22px;
+}
+
+.footer-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ui-faint);
+
+  p {
+    margin: 0;
+  }
+}
+
+.build-chip img {
+  display: block;
+  height: 20px;
+  width: auto;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.build-chip:hover img,
+.build-chip:focus-visible img {
+  opacity: 0.9;
+}
+
+// Post pages: same type and colours as the home list. Title left on the text edge,
+// one quiet meta line, full-contrast body text.
+.post-header {
+  text-align: left;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ui-soft);
+}
+
+.post-header .post-title {
+  margin: 0 0 12px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ui-ink);
+
+  @media (max-width: 600px) {
+    font-size: 28px;
+  }
+}
+
+.post-header .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  font: 400 13px/1.7 $geist-mono-stack;
+  color: var(--ui-faint);
+
+  a,
+  a:visited {
+    color: var(--ui-mute);
+  }
+
+  a:hover {
+    color: var(--ui-accent);
+    text-decoration: none;
+  }
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 4px 0 0;
+  font: 400 13px/1.7 $geist-mono-stack;
+  color: var(--ui-faint);
+
+  span::before {
+    content: "#";
+    color: var(--ui-accent);
+  }
+}
+
+.post-content {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ui-text);
+
+  h2,
+  h3,
+  h4 {
+    color: var(--ui-ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: 25px;
+    margin: 40px 0 12px;
+  }
+
+  h3 {
+    font-size: 20px;
+    margin: 28px 0 10px;
+  }
+
+  h4 {
+    font-size: 17px;
+  }
+
+  a,
+  a:visited {
+    color: var(--ui-accent);
+  }
+
+  strong {
+    color: var(--ui-ink);
+  }
+
+  blockquote {
+    border-left: 3px solid var(--ui-soft);
+    color: var(--ui-mute);
+    font-size: inherit;
+    font-style: normal;
+    letter-spacing: 0;
+  }
+
+  table {
+    border: 0;
+    font-size: 15px;
+    color: var(--ui-text);
+  }
+
+  table tr:nth-child(even) {
+    background: none;
+  }
+
+  th,
+  td {
+    border: 0;
+    border-bottom: 1px solid var(--ui-soft);
+    padding: 8px 12px 8px 0;
+    background: none;
+  }
+
+  th {
+    font-weight: 500;
+    color: var(--ui-faint);
+  }
+}
+
+.post-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--ui-soft);
+
+  a,
+  a:visited {
+    color: var(--ui-ink);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  a:hover {
+    color: var(--ui-accent);
+    text-decoration: none;
+  }
+}
+
+.post-nav-prev,
+.post-nav-next {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-nav-next {
+  text-align: right;
+}
+
+.post-nav-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font: 400 13px/1.5 $geist-mono-stack;
+  color: var(--ui-faint);
+}
+
+// Charts drawn by assets/js/charts.js from tables tagged {: .chart ...}. Grey bars, the
+// highlighted row in the accent, values in text colours, the source table folded underneath.
+.chart {
+  margin: 8px 0 24px;
+}
+
+.chart-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ui-ink);
+}
+
+.chart-row,
+.chart-axis {
+  display: grid;
+  grid-template-columns: 182px minmax(0, 1fr);
+  gap: 12px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}
+
+.chart-row {
+  align-items: center;
+  min-height: 30px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.chart-label {
+  color: var(--ui-text);
+  overflow-wrap: anywhere;
+}
+
+.chart-plot {
+  position: relative;
+  height: 30px;
+}
+
+.chart-bar {
+  position: absolute;
+  top: 7px;
+  height: 16px;
+  background: var(--ui-bar);
+
+  &.is-pos {
+    border-radius: 0 4px 4px 0;
+  }
+
+  &.is-neg {
+    border-radius: 4px 0 0 4px;
+  }
+
+  &.is-hi {
+    background: var(--ui-accent);
+  }
+}
+
+.chart-value {
+  position: absolute;
+  top: 5px;
+  z-index: 1;
+  padding: 0 3px;
+  font: 500 13px/20px $geist-mono-stack;
+  color: var(--ui-mute);
+  white-space: nowrap;
+  background: var(--minima-background-color);
+}
+
+.chart-zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ui-faint);
+}
+
+.chart-ref {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 1.5px dashed var(--ui-mute);
+}
+
+.chart-axis {
+  margin-top: 6px;
+  font: 400 12px/1 $geist-mono-stack;
+  color: var(--ui-faint);
+}
+
+.chart-ticks {
+  position: relative;
+  height: 14px;
+
+  span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  span:last-child {
+    transform: translateX(-100%);
+  }
+}
+
+.chart-ref-label {
+  margin: 8px 0 0;
+  font: 500 12px/1.4 $geist-mono-stack;
+  color: var(--ui-mute);
+}
+
+.chart-meter {
+  margin: 10px 0 14px;
+}
+
+.chart-meter-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  font-size: 15px;
+
+  b {
+    font-weight: 600;
+    color: var(--ui-ink);
+  }
+
+  span {
+    font: 500 13px/1.6 $geist-mono-stack;
+    color: var(--ui-mute);
+  }
+}
+
+.chart-track {
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--ui-track);
+
+  div {
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background: var(--ui-bar);
+  }
+
+  div.is-hi {
+    background: var(--ui-accent);
+  }
+}
+
+.chart-table {
+  margin-top: 10px;
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    cursor: pointer;
+    font: 500 13px $geist-mono-stack;
+    color: var(--ui-mute);
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  table {
+    margin-top: 6px;
+  }
+}
+
+.chart-table-scroll {
+  overflow-x: auto;
+}
+
+.chart-tip {
+  position: fixed;
+  z-index: 10;
+  max-width: 280px;
+  padding: 6px 9px;
+  border: 1px solid var(--ui-soft);
+  border-radius: 6px;
+  background: var(--minima-background-color);
+  color: var(--ui-ink);
+  font: 13px/1.45 $geist-stack;
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+  &.is-on {
+    opacity: 1;
+  }
+}
+
+h2[id],
+h3[id],
+h4[id],
+h5[id],
+h6[id] {
+  scroll-margin-top: 1.25rem;
 }
 
 // /apps/: one row per app, thumbnail left.
