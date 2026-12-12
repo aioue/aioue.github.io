@@ -139,7 +139,7 @@ CI runs `script/check-image-metadata.sh` on every push/PR - commits with metadat
 - `permalink: pretty` - Clean URLs without `.html` extension (e.g. `/2026/01/29/my-post/`)
 - Homepage (`_layouts/home.html`) lists posts by year through `_includes/post-years.html`: whole years until at least 10 posts are shown, then links to `/archive/` (`archive.html`) for older years. Each row (`_includes/post-row.html`) shows the date, title and the post's `description`, or its excerpt when there is none. Posts with `hidden: true` are left out
 - Header tabs (Notes, Apps, About) and the theme toggle are in `_includes/nav-items.html`; footer is `_includes/footer.html`
-- Dates read "1st Oct" through `_includes/date-ordinal.html`; home rows show reading time under the date. Post headers (`_layouts/post.html`) show date, "updated" only when `last_modified_at` differs from the publish day, reading time, Edit on GitHub, then tags
+- Dates read "1st Oct" through `_includes/date-ordinal.html`; home rows show reading time under the date. Post headers (`_layouts/post.html`) show date, "updated" only when `last_modified_at` differs from the publish day, reading time and a GitHub icon linking to the edit page, separated by dots, then tags
 - Apps page (`apps.markdown`) reads `_data/apps.yml`; thumbnails hosted here go in `ext/apps/` (metadata stripped)
 - Type is Geist with Geist Mono for code and dates, loaded from Google Fonts in `_includes/head.html`. Body text is weight 400 with greyscale font smoothing (set on `body`), so dark mode does not render heavy. Header, footer and list colours are the `--ui-*` custom properties in `assets/main.scss`, set for forced light, forced dark and the system setting
 - Google Analytics: GA4 (G-QXZ0K52W9G) via custom `_includes/head.html`

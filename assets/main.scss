@@ -352,10 +352,28 @@ code.highlighter-rouge {
 .post-header .post-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 14px;
+  align-items: center;
+  gap: 2px 0;
   margin: 0;
   font: 400 13px/1.7 $geist-mono-stack;
   color: var(--ui-faint);
+
+  // A dot between items: date · updated · author · N min read · GitHub icon.
+  > :not(:last-child)::after {
+    content: "\00b7";
+    display: inline-block;
+    margin: 0 9px;
+    color: var(--ui-faint);
+  }
+
+  .post-edit {
+    display: inline-flex;
+    align-items: center;
+
+    svg {
+      display: block;
+    }
+  }
 
   a,
   a:visited {
