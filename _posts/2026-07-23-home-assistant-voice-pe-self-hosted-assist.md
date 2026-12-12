@@ -3,7 +3,7 @@ layout: post
 title: Home Assistant Voice PE on a self-hosted Assist pipeline
 description: "Voice PE works with local Whisper and Piper once the cable, the :8123 external URL and the en_GB language tag are right. A short phrase takes 4-5 s."
 date: '2026-07-23 02:45:00'
-last_modified_at: '2026-08-09'
+last_modified_at: '2026-12-12'
 tags: [home-assistant, voice, homelab, proxmox, wyoming]
 hidden: false
 ---
@@ -70,6 +70,7 @@ From `assist_satellite` state transitions on the HA recorder:
 | Processing (STT + intent) | <0.5 s |
 | Responding (TTS playback) | 1.7-3.1 s |
 | **Total (short phrase)** | **~4-5 s** |
+{: .chart data-type="range" data-value="2" data-skip="4" data-highlight="1" data-axis-suffix=" s" data-title="Typical time per phase, short phrase"}
 
 Announce-only ("Try" in the wizard): ~2.7 s average TTS. STT is not the bottleneck; listening time scales with how long you talk. Moving Whisper to a dedicated LXC or Vulkan on the 5650G iGPU is deferred - not urgent at these numbers.
 

@@ -3,7 +3,7 @@ layout: post
 title: 'Zero to Synology DSM on Proxmox: headless Arc install in about 2 minutes'
 description: "Seeding Arc's loader config over SSH and rebooting into Automated Mode takes a Proxmox VM to the DSM setup page in about 2 minutes. Includes the gotchas I hit."
 date: '2026-07-31 12:00:00'
-last_modified_at: '2026-08-09'
+last_modified_at: '2026-12-12'
 tags: [homelab, proxmox, synology, xpenology, arc, automation]
 hidden: false
 ---
@@ -115,6 +115,7 @@ Measured **2026-07-31** on Proxmox, disposable test VM:
 | Loader first boot -> SSH ready | ~30-45 s |
 | Seed + automated reboot + PAT build | ~75-90 s |
 | **First loader boot -> DSM `:5000`** | **~2 min** |
+{: .chart data-type="range" data-value="2" data-skip="3" data-axis-suffix=" s" data-title="Approximate time per phase"}
 
 VM create/import time (copying `arc.img` to storage) is extra on first run; subsequent rebuilds skip import if you use `--skip-create`.
 
