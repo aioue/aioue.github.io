@@ -1,6 +1,6 @@
 # Apps on GitHub Pages, listed at /apps/ (apps.markdown). One entry per app; image is a square icon
 # or a screenshot, shown as a thumbnail.
-- name: Phone Mic
+- name: ADB Phone Mic
   url: https://aioue.net/adb-phone-mic/
   repo: https://github.com/aioue/adb-phone-mic
   image: https://aioue.net/adb-phone-mic/img/app-icon.png
