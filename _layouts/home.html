@@ -34,7 +34,7 @@ layout: base
           </h3>
           {%- assign show_snippets = site.minima.show_excerpts | default: site.show_excerpts | default: true -%}
           {%- if show_snippets -%}
-            {%- assign snippet_text = post.excerpt | strip_html | strip -%}
+            {%- assign snippet_text = post.description | default: post.excerpt | strip_html | strip -%}
             <p class="post-snippet">{{ snippet_text | truncatewords: 48, "..." }}</p>
           {%- endif -%}
           <span class="post-meta">{{ post.date | date: date_format }} • {{ mins }} min read</span>

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Quickly open a Dell PowerConnect (or anything) serial console in Linux
+description: "Find the port with dmesg | grep tty, then open it with screen /dev/ttyS0. screen also takes a baud rate such as 19200 if the console needs one."
 date: '2013-09-06 00:07:55'
 ---
 

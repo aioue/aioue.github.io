@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Delete/backspace doesn't work in terminal or some programs when SSH'd
+description: "Press CTRL-v then backspace to see the code sent as erase (^H here), then run stty erase ^H. Hit during an OSSEC install."
 date: '2013-01-18 19:39:38'
 ---
 

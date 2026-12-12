@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Add second NIC with DHCP interface to VMware vCenter Server Appliance
+description: "After adding the NIC and rebooting, set DHCLIENT_HOSTNAME_OPTION to hostname, copy ifcfg-eth0 to ifcfg-eth1 and set eth1 to DHCP with vami_config_net."
 date: '2014-09-24 16:25:05'
 ---
 

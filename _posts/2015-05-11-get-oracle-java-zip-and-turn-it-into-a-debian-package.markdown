@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Get Oracle Java zip and turn it into a debian package
+description: "Rename the Oracle JRE/JDK download to tar.gz, install java-package and run fakeroot make-jpkg to build a .deb. The example builds server-jre-8u40."
 date: '2015-05-11 18:48:28'
 ---
 

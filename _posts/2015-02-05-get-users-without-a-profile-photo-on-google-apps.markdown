@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Get users without a profile photo on Google Apps
+description: "An Apps Script that pages through the Admin Directory users of your domain and returns the email addresses of those with no profile photo URL."
 date: '2015-02-05 21:43:19'
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: OpenWrt Snapshot on FRITZ!Box 7530
+description: "Install the 22.03.4 release over TFTP, then sysupgrade to a SNAPSHOT build with luci added so the VRX518 modem works. Includes my Zen UK PPPoE config."
 date: '2023-04-22 21:45:00'
 last_modified_at: '2026-02-27'
 hidden: false

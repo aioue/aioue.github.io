@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Apache Guacamole in Docker with MariaDB and TOTP
+description: "An Ansible role creates a custom admin over the REST API and disables guacadmin. A temporary TOTP bypass for the compose gateway works around GUACAMOLE-2140."
 date: '2026-08-27 12:00:00'
 tags: [guacamole, ansible, docker, mariadb, totp]
 hidden: false

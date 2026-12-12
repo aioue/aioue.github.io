@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Ansible Proxmox Inventory and DHCP VMs
+description: "The Proxmox inventory plugin sets no ansible_host for DHCP guests. A compose expression reads the IPv4 from guest agent data, around hyphenated Jinja2 keys."
 date: '2026-02-26 23:00:00'
 last_modified_at: '2026-08-07'
 tags: [ansible, proxmox, inventory, qemu, dhcp]

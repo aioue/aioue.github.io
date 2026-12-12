@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Testing Prose.io
+description: "Prose.io, a basic WYSIWYG markdown editor, asks for all your GitHub repos by default. Editing the authorize URL limits it to public access."
 date: '2015-05-22 11:18:52'
 last_modified_at: '2026-02-27'
 ---

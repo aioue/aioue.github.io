@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Reset Cisco switch to factory settings
+description: "Commands to reset a Cisco switch to factory settings from enable mode, plus how to show the IOS version and list file systems and their files."
 date: '2013-10-11 18:51:41'
 ---
 

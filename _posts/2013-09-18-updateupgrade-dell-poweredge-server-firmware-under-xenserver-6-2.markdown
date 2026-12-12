@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Update/upgrade Dell PowerEdge Server firmware under XenServer 6.2
+description: "Add Dell's firmware repo, install dell_ft_install and run update_firmware on every host. In a pool, move the master role off before rebooting it."
 date: '2013-09-18 17:10:46'
 ---
 

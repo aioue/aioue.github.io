@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Dynamic Ansible inventory from a UniFi controller
+description: "An Ansible inventory plugin that lists UniFi clients as hosts, grouped by connection type, VLAN, SSID and network, with ansible_host set to the client IP."
 date: '2026-03-22 16:00:00'
 tags: [ansible, unifi, inventory, networking]
 hidden: false

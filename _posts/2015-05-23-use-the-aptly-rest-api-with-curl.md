@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Use the aptly REST API with curl
+description: "curl calls for the aptly REST API: upload and import a package, update the published repo, find and delete a package by key, unpublish, and list repos."
 date: '2015-05-23 01:56:35'
 last_modified_at: '2026-07-31'
 hidden: false

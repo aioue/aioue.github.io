@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Run Windows 8 from an encrypted external USB drive on your Macbook Pro
+description: "Windows To Go on a USB SSD, optionally BitLocker encrypted, boots on a Retina MacBook Pro. Boot Camp drivers fix the screen; USB 3.0 matches internal speed."
 date: '2013-04-12 16:11:49'
 ---
 

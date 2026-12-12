@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Renaming OSSEC hosts
+description: "Edit etc/client-keys to rename an OSSEC host, then re-extract the keys with manage-agents and import them on the clients. Also works for changing host IPs."
 date: '2012-05-03 10:58:18'
 ---
 

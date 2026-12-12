@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Install VMware deployPkg
+description: "open-vm-tools lacks deployPkg, which guest customization sometimes needs. Add VMware's apt repo and keys and install open-vm-tools-deploypkg."
 date: '2015-05-23 01:01:17'
 ---
 

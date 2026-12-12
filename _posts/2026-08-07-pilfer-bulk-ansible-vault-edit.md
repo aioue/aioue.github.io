@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Bulk edit Ansible vault files with pilfer
+description: "pilfer decrypts every vault file in an Ansible tree so you can search and bulk edit, then re-encrypts only what changed. It uses Ansible's own vault code."
 date: '2026-08-07 17:00:00'
 last_modified_at: '2026-08-09'
 tags: [ansible, vault, secrets, python, cli]

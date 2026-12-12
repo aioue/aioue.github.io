@@ -1,12 +1,14 @@
 ---
 layout: post
 title: Restoring a GrapheneOS home screen from XML
+description: "pm clear with --cache-only after the package name wiped my launcher database. Launcher3 can load a layout XML from a content provider, grid size included."
 date: '2026-10-01 22:30:00'
+last_modified_at: '2026-12-12'
 tags: [grapheneos, android, launcher]
 hidden: false
 ---
 
-I wanted the launcher cache gone and ran:
+A command meant to clear only the Launcher3 cache on GrapheneOS wiped my whole home screen, and I rebuilt it from a workspace XML. I wanted the launcher cache gone and ran:
 
 ```bash
 adb shell pm clear com.android.launcher3 --cache-only

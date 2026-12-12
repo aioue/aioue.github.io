@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Upgrade Cisco IOS and ASDM from Ubuntu Linux
+description: "Serve the ASA image and ASDM files from tftpd-hpa on Ubuntu, open iptables for the ASA, copy them over tftp to flash, then set the boot image and reload."
 date: '2013-10-11 18:54:06'
 ---
 

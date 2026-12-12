@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Mac dictation through a Qudelix-5K, and why the music drops to phone quality
+description: "A Bluetooth mic forces the call profile, so music drops to 16 kHz while you talk. A LaunchAgent now uses the earbuds as the mic when they are on."
 date: '2026-11-28 18:00:00 +0000'
 last_modified_at: '2026-11-28'
 tags: [macos, bluetooth, audio, qudelix, dictation]

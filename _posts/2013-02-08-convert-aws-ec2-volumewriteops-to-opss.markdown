@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Convert AWS EC2 VolumeWriteOps to Ops/s
+description: "CloudWatch's VolumeWriteOps is a per-minute count, while the EC2 volume tab shows ops/s. Divide by 60 for the average per second."
 date: '2013-02-08 18:57:41'
 ---
 

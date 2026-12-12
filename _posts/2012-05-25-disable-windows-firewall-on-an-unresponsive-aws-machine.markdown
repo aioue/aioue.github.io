@@ -1,10 +1,12 @@
 ---
 layout: post
 title: Disable Windows firewall on an unresponsive AWS machine
+description: "Detach the root volume, load its SYSTEM hive on a debug server, clear the static IP keys, re-enable DHCP and set the firewall policy to 0, then reattach."
 date: '2012-05-25 11:18:52'
+last_modified_at: '2026-12-12'
 ---
 
-Courtesy of AWS support  
+Recover an unresponsive Windows instance on AWS by detaching its root volume, editing its registry from a debug server and reattaching it. Courtesy of AWS support.  
 
 **Stop Server and Detach Root Volume**  
 

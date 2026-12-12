@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Windows 11 IoT LTSC on Proxmox, unattended, with remote access and a privacy trim
+description: "A Windows VM that Ansible builds with no clicks: the Autounattend password trap, guest agent and WinRM at first logon, 1080p, and a reversible privacy trim."
 date: '2026-11-19 08:00:00'
 tags: [proxmox, windows, ansible, winrm, ovmf, tpm, homelab]
 hidden: false

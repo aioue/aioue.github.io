@@ -1,6 +1,7 @@
 ---
 layout: post
 title: sftp timing out with ProFTPD server
+description: "sftp to an old ProFTPD timed out with Connection reset by peer because of a mismatch in key exchange sizes. Forcing diffie-hellman-group1-sha1 gets round it."
 date: '2015-05-11 18:48:04'
 ---
 

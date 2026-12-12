@@ -1,6 +1,7 @@
 ---
 layout: post
 title: XenServer 6.2 iSCSI won't connect to Synology 4.3
+description: "Only the pool master connected to the LUN. Allow multiple connections on the Synology target; if it still fails, turn off CHAP discovery until reboot."
 date: '2013-09-24 17:38:27'
 ---
 

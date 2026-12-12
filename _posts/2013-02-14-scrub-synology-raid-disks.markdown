@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Scrub Synology RAID disks
+description: "Synology NAS boxes never scrub their disks. Commands to run an md check and repair over SSH, read mismatch_cnt, and do an offline fsck on DSM 5."
 date: '2013-02-14 11:23:47'
 ---
 

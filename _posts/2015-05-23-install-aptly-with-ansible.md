@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Install aptly with Ansible
+description: "I wanted a Debian repo tool that installs quickly, and aptly was most of the way there. An Ansible role sets it up in minutes, with curl tests of the API."
 date: '2015-05-23 01:13:21'
 ---
 

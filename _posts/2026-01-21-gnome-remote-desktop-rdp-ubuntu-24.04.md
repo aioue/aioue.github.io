@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Headless Wayland RDP with GNOME Remote Desktop on Ubuntu 24.04
+description: "An Ansible role for headless multi-user Wayland RDP via grdctl --system, with a Windows App fix for macOS and the differences I found for Ubuntu 25.10."
 date: '2026-01-21 15:00:00'
 last_modified_at: '2026-08-27'
 tags: [gnome-remote-desktop, ansible, guacamole, rdp]

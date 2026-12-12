@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Headphones not working on Dell Latitude E4310 on Windows 8
+description: "The headphones were detected but silent until I installed Dell's IDT audio driver, which fixed it at once without a reboot."
 date: '2013-03-03 20:30:09'
 ---
 

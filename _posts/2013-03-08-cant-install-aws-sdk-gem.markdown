@@ -1,11 +1,14 @@
 ---
 layout: post
 title: Can't install aws-sdk gem
+description: "The aws-sdk gem build fails because libxml2 is missing. Installing libxml2-dev and libxslt1-dev with apt-get fixes it."
 date: '2013-03-08 13:58:55'
+last_modified_at: '2026-12-12'
 ---
 
-Error:  
-```shelluser@host:~$ sudo gem install aws-sdk
+Installing the aws-sdk gem fails while building its native extensions, with this error:  
+```shell
+user@host:~$ sudo gem install aws-sdk
 Building native extensions. This could take a while...
 ERROR: Error installing aws-sdk:
 ERROR: Failed to build gem native extension.

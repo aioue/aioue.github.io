@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Install VMware legacy tools
+description: "VMware is moving to open-vm-tools. If you still need the legacy tools, mount the tools ISO, unpack VMwareTools and run vmware-install.pl."
 date: '2015-05-23 00:58:09'
 ---
 

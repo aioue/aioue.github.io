@@ -1,6 +1,7 @@
 ---
 layout: post
 title: TRMNL e-ink dashboard
+description: "Two TRMNL e-paper screens that show my Any.do tasks without notifications, fed by a Python sidecar that posts to a private-plugin webhook."
 date: '2026-10-04 01:00:00'
 last_modified_at: '2026-10-19'
 tags: [homelab, gadgets]

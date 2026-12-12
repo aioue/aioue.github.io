@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Install Git, Stash and import SVN on Ubuntu 12.04 XenServer guest
+description: "Ubuntu 12.04 setup for Git from a PPA, Java 7, PostgreSQL and Atlassian Stash 2.8.2, then svn2git to import a flat SVN repo and push it to Stash."
 date: '2013-10-22 11:02:12'
 ---
 

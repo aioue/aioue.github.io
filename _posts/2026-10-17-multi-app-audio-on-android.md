@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Multi-app audio on Android, and why the toggle waits for a reboot
+description: "Android reads its multi-app audio setting once at boot, so without root the switch waits for a reboot. Why adb and Shizuku can't flip it live."
 date: '2026-10-17 05:30:00 +0100'
 last_modified_at: '2026-10-17'
 tags: [android, audio, grapheneos, shizuku]

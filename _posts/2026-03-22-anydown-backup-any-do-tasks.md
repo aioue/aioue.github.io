@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Backing up Any.do tasks with any.down
+description: "Any.do has no export, so any.down pulls tasks into timestamped JSON and Markdown, writing only on change. Hourly Docker syncs and a duplicate-task cleaner."
 date: '2026-03-22 18:00:00'
 last_modified_at: '2026-08-09'
 tags: [python, any.do, backup, docker]

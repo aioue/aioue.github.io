@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Ubuntu Desktop VM for RDP on OpenNebula
+description: "RDP gave a black screen until I switched the VM context to NetworkManager (NETCFG_TYPE nm). Template and package changes that make a server image a desktop."
 date: '2026-01-21 17:00:00'
 last_modified_at: '2026-08-07'
 tags: [opennebula, ubuntu, rdp, gnome-remote-desktop, virtualization]

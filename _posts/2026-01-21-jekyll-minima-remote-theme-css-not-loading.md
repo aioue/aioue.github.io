@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Jekyll Minima remote_theme CSS not loading on GitHub Pages
+description: "A custom head.html is ignored under remote_theme until you add a local _layouts/default.html. The fix, and the Sass import that breaks the build."
 date: '2026-01-21 16:00:00'
 last_modified_at: '2026-08-07'
 tags: [jekyll, github-pages, minima, css]

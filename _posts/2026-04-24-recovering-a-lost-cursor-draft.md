@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Recovering a lost Cursor chat draft with SQLite and Lexical JSON
+description: "After wiping an unsent Cursor message, I found the draft as Lexical JSON under composerData in state.vscdb, in a backup copy. Where to look, and the catch."
 date: '2026-04-24 12:00:00'
 last_modified_at: '2026-08-09'
 tags: [cursor, sqlite, debugging, productivity]

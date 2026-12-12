@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Reading an ASM2464PD enclosure's firmware before flashing it
+description: "A test flash and static analysis before updating a UGREEN USB4 enclosure: what MPTool rewrites, what can't be backed up, and what 250417 changed."
 date: '2026-10-12 00:30:00'
 tags: [firmware, reverse-engineering, usb4, nvme, asmedia, ugreen, homelab]
 hidden: false

@@ -2,6 +2,7 @@
 layout: post
 title: Office 365 user can use OWA but not connect with Outlook after deleting and
   recreating user.
+description: "The soft-deleted user in the recycle bin conflicts with the new one. Remove-MsolUser -RemoveFromRecycleBin clears it in about 30 seconds."
 date: '2012-08-14 16:30:34'
 ---
 

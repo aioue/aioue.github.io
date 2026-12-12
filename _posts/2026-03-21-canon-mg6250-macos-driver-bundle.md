@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Keeping a Canon PIXMA MG6250 alive on modern macOS
+description: "Shell scripts that unpack Canon's High Sierra printer and scanner drivers on current macOS, Apple Silicon via Rosetta 2. Tested on Tahoe 26.3."
 date: '2026-03-21 12:00:00'
 last_modified_at: '2026-10-12'
 tags: [macos, printing, scanning, canon, drivers]

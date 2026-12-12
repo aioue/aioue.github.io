@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Activate Windows 8
+description: "Install the product key with slmgr /ipk from an administrator command prompt, then run slmgr /ato to activate. Open the prompt by right-clicking bottom left."
 date: '2013-01-24 01:25:17'
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: UniFi OS behind Caddy 2.11 - fixing the permanent loading bar
+description: "Caddy 2.11 sends the upstream address as Host to HTTPS backends, so UniFi OS rejects WebSocket upgrades with a 500. The Caddyfile block that fixes it."
 date: '2026-07-22 22:00:00'
 last_modified_at: '2026-07-23'
 tags: [caddy, unifi, homelab, reverse-proxy, websocket]

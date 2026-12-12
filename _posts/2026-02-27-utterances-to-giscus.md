@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Moving blog comments from Utterances to Giscus
+description: "Utterances asks for the public_repo scope, which reaches all your public repos. Giscus is a GitHub App limited to repos it is installed on, so I switched."
 date: '2026-02-27 21:00:00'
 last_modified_at: '2026-08-07'
 tags: [github-pages, giscus, utterances, security]

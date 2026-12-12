@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Sharing a devcontainer without extends
+description: "devcontainer.json has no extends (spec#22), so I fake it with an image label, a host git clone and 13 committed scripts. Why each piece exists."
 date: '2026-08-27T19:15:00+01:00'
 last_modified_at: '2026-08-27'
 tags: [devcontainers, docker, opennebula, ansible]

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Manually Install XenServer 6.2.0 Service Pack 1
+description: "Download SP1 from Citrix, upload it with xe patch-upload, then apply the returned UUID with xe patch-apply and the host UUID, which tab-completes."
 date: '2014-01-27 14:00:30'
 ---
 

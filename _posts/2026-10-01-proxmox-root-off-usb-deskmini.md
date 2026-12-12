@@ -1,12 +1,14 @@
 ---
 layout: post
 title: Getting Proxmox root off USB on a DeskMini with no free slots
+description: "Root moved to a quota-limited dataset on the NVMe mirror, with two SanDisk sticks (£14.18) holding only the ESPs. Cutover took about 20 minutes of downtime."
 date: '2026-10-01 00:20:00'
+last_modified_at: '2026-12-12'
 tags: [proxmox, zfs, uefi, usb, homelab, deskmini]
 hidden: false
 ---
 
-The DeskMini X300M-STX that runs my Proxmox host has four storage connectors, and all of them were already taken by data:
+I moved my Proxmox root off a USB SSD onto the existing NVMe mirror, leaving only the bootloader on USB. The DeskMini X300M-STX that runs my Proxmox host has four storage connectors, and all of them were already taken by data:
 
 | Connector | Drive | Pool |
 |-----------|-------|------|

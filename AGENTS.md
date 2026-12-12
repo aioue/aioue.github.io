@@ -46,6 +46,7 @@ Posts go in `_posts/` with filename format: `YYYY-MM-DD-slug.md` or `.markdown`
 ---
 layout: post
 title: Your Post Title
+description: "One or two plain sentences, at most 160 characters, saying what the post found or fixed."
 date: 'YYYY-MM-DD HH:MM:SS'
 last_modified_at: 'YYYY-MM-DD'
 categories: [category1, category2]
@@ -54,12 +55,14 @@ hidden: false
 ---
 ```
 
+`description` is the post's summary: the homepage shows it under the title, `jekyll-seo-tag` uses it for the meta and Open Graph description, and `jekyll-feed` for the RSS summary. Write it for a reader deciding whether to click: the result, the fix or the key number, not a restatement of the title. Plain text in double quotes, no Markdown, no em-dashes. Posts without one fall back to the excerpt (the first paragraph).
+
 `last_modified_at` is **required** whenever you change a post after its original `date` (any later git commit or uncommitted edit). Use `YYYY-MM-DD` (same format as the DeskMini power post). `_layouts/post.html` renders it as *updated …* in the header meta line.
 
 When you edit an existing post:
 
 1. Set `last_modified_at` to **today** (UTC) before commit, or to the date of the change if backdating intentionally.
-2. Run `./script/check-post-last-modified.sh` - it compares publish `date`, git history, and `last_modified_at`.
+2. Run `./script/check-post-last-modified.sh` - it compares publish `date`, git history, and `last_modified_at`. It ignores the commit that added the post and commits that change only `description:` or `last_modified_at:` lines, so summaries can be edited without marking a post as updated.
 3. Do **not** change the original `date` field when revising content (permalink stays tied to the filename).
 
 For posts with timezone, use ISO 8601 format with offset:
@@ -117,7 +120,7 @@ CI runs `script/check-image-metadata.sh` on every push/PR - commits with metadat
 ## Configuration Notes
 
 - `permalink: pretty` - Clean URLs without `.html` extension (e.g. `/2026/01/29/my-post/`)
-- `minima.show_excerpts: true` in `_config.yml` - Homepage lists short text snippets (see `_layouts/home.html`; uses `site.minima.show_excerpts`, not `site.show_excerpts`)
+- `minima.show_excerpts: true` in `_config.yml` - Homepage lists each post's `description`, or its excerpt when there is none (see `_layouts/home.html`; uses `site.minima.show_excerpts`, not `site.show_excerpts`)
 - Google Analytics: GA4 (G-QXZ0K52W9G) via custom `_includes/head.html`
 - Comments: Utterances (GitHub issues-based) via custom `_layouts/post.html`
 - Social link: GitHub profile (aioue)
