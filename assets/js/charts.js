@@ -14,6 +14,8 @@
 //   data-sort        "desc" or "asc"; otherwise table order
 //   data-ref         value for a dashed reference line; data-ref-label names it
 //   data-axis-suffix text after each axis number, e.g. "%" or " W"
+// Ranges (data-type="range"): like bars, but cells such as "2.5-5.7 s" draw from 2.5 to 5.7,
+//   "<0.5 s" from 0 to 0.5, and a single number as a point. Same attributes as bars.
 // Meters (data-type="meter"): data-used and data-total columns, data-unit for the caption.
 // Rows whose plotted cell has no number (and isn't data-zero) are left out.
 (function () {
@@ -22,6 +24,16 @@
   function num(text) {
     var m = String(text).replace(/,/g, "").replace(/−/g, "-").match(/[-+]?\d*\.?\d+/);
     return m ? parseFloat(m[0]) : null;
+  }
+
+  // "2.5-5.7 s" -> [2.5, 5.7]; "<0.5 s" -> [0, 0.5]; "~45 s" -> [45, 45]. Null without a number.
+  function range(text) {
+    var t = String(text).replace(/,/g, "");
+    var nums = (t.match(/\d*\.?\d+/g) || []).map(parseFloat);
+    if (!nums.length) return null;
+    if (/</.test(t)) return [0, nums[0]];
+    if (nums.length > 1) return [Math.min(nums[0], nums[1]), Math.max(nums[0], nums[1])];
+    return [nums[0], nums[0]];
   }
 
   function list(value) {
@@ -35,16 +47,49 @@
     return node;
   }
 
+  // Four or five intervals, whichever wastes less of the axis past lo and hi.
   function niceTicks(lo, hi) {
     var span = hi - lo || Math.abs(hi) || 1;
-    var raw = span / 4;
-    var pow = Math.pow(10, Math.floor(Math.log10(raw)));
-    var step = [1, 2, 2.5, 5, 10].map(function (f) { return f * pow; }).find(function (s) { return s >= raw; });
-    var start = Math.floor(lo / step) * step;
-    var end = Math.ceil(hi / step) * step;
+    var best = null;
+    [4, 5].forEach(function (parts) {
+      var raw = span / parts;
+      var pow = Math.pow(10, Math.floor(Math.log10(raw)));
+      var step = [1, 2, 2.5, 5, 10].map(function (f) { return f * pow; }).find(function (s) { return s >= raw; });
+      var start = Math.floor(lo / step) * step;
+      var end = Math.ceil(hi / step) * step;
+      if (!best || end - start < best.end - best.start - 1e-9) best = { start: start, end: end, step: step };
+    });
     var ticks = [];
-    for (var t = start; t <= end + step / 2; t += step) ticks.push(Math.round(t * 1e6) / 1e6);
+    for (var t = best.start; t <= best.end + best.step / 2; t += best.step) ticks.push(Math.round(t * 1e6) / 1e6);
     return ticks;
+  }
+
+  // Axis labels for the drawn range: the smallest nice step that leaves at most `room` labels.
+  function axisTicks(lo, hi, room) {
+    var pow = Math.pow(10, Math.floor(Math.log10(hi - lo)) - 2);
+    for (;;) {
+      for (var i = 0; i < 4; i += 1) {
+        var step = [1, 2, 2.5, 5][i] * pow;
+        var start = Math.ceil(lo / step - 1e-9) * step;
+        var count = Math.floor((hi - start) / step + 1e-9) + 1;
+        if (count <= room) {
+          var ticks = [];
+          for (var n = 0; n < count; n += 1) ticks.push(Math.round((start + n * step) * 1e6) / 1e6);
+          return ticks;
+        }
+      }
+      pow *= 10;
+    }
+  }
+
+  // Keep each axis label inside the axis: centred on its tick unless that would cross an edge.
+  function clampTicks(box) {
+    var edge = box.getBoundingClientRect();
+    Array.prototype.forEach.call(box.children, function (tick) {
+      var r = tick.getBoundingClientRect();
+      if (r.right > edge.right + 0.5) tick.style.transform = "translateX(-100%)";
+      else if (r.left < edge.left - 0.5) tick.style.transform = "none";
+    });
   }
 
   function headers(table) {
@@ -77,9 +122,18 @@
       var n = i + 1;
       if (skip.indexOf(n) !== -1) return;
       var text = cells[valueCol] || "";
-      var v = d.zero && text.toLowerCase() === d.zero.toLowerCase() ? 0 : num(text);
-      if (v === null) return;
-      rows.push({ label: cells[labelCol], text: text, v: v, hi: highlight.indexOf(n) !== -1, cells: cells });
+      var a = 0;
+      var v;
+      if (d.type === "range") {
+        var r = range(text);
+        if (!r) return;
+        a = r[0];
+        v = r[1];
+      } else {
+        v = d.zero && text.toLowerCase() === d.zero.toLowerCase() ? 0 : num(text);
+        if (v === null) return;
+      }
+      rows.push({ label: cells[labelCol], text: text, a: a, v: v, hi: highlight.indexOf(n) !== -1, cells: cells });
     });
     if (!rows.length) return null;
 
@@ -87,7 +141,9 @@
     if (d.sort === "asc") rows.sort(function (a, b) { return a.v - b.v; });
 
     var ref = d.ref != null ? num(d.ref) : null;
-    var values = rows.map(function (r) { return r.v; }).concat([0], ref === null ? [] : [ref]);
+    var isRange = d.type === "range";
+    var values = rows.map(function (r) { return r.v; })
+      .concat(rows.map(function (r) { return r.a; }), [0], ref === null ? [] : [ref]);
     var vmin = Math.min.apply(null, values);
     var vmax = Math.max.apply(null, values);
 
@@ -107,12 +163,18 @@
         axis.style.left = zero + "%";
         plot.appendChild(axis);
       }
-      if (r.v !== 0) {
-        var bar = el("div", "chart-bar " + (r.v > 0 ? "is-pos" : "is-neg") + (r.hi ? " is-hi" : ""));
-        bar.style.left = Math.min(x(r.v), zero) + "%";
-        bar.style.width = Math.abs(x(r.v) - zero) + "%";
+      if (r.v !== r.a) {
+        var shape = isRange ? "is-range" : r.v > 0 ? "is-pos" : "is-neg";
+        var bar = el("div", "chart-bar " + shape + (r.hi ? " is-hi" : ""));
+        bar.style.left = Math.min(x(r.v), x(r.a)) + "%";
+        bar.style.width = Math.abs(x(r.v) - x(r.a)) + "%";
         bar.dataset.tip = tipText(head, r.cells);
         plot.appendChild(bar);
+      } else if (isRange) {
+        var dot = el("div", "chart-bar is-point" + (r.hi ? " is-hi" : ""));
+        dot.style.left = "calc(" + x(r.v) + "% - 4px)";
+        dot.dataset.tip = tipText(head, r.cells);
+        plot.appendChild(dot);
       }
       var value = el("span", "chart-value", r.text);
       if (r.v >= 0) value.style.left = "calc(" + x(r.v) + "% + 4px)";
@@ -131,7 +193,9 @@
     axisRow.appendChild(el("span"));
     var tickBox = el("div", "chart-ticks");
     var suffix = d.axisSuffix || "";
-    ticks.forEach(function (t) {
+    var plotWidth = chart.querySelector(".chart-plot").getBoundingClientRect().width;
+    var room = Math.max(2, Math.min(6, Math.floor(plotWidth / 56) + 1));
+    axisTicks(lo, hi, room).forEach(function (t) {
       var sign = lo < 0 && t > 0 ? "+" : "";
       var tick = el("span", null, sign + t + suffix);
       tick.style.left = x(t) + "%";
@@ -139,6 +203,7 @@
     });
     axisRow.appendChild(tickBox);
     chart.appendChild(axisRow);
+    clampTicks(tickBox);
     if (ref !== null && d.refLabel) chart.appendChild(el("p", "chart-ref-label", "Dashed line: " + d.refLabel));
     return { lo: lo, hi: hi };
     };

@@ -515,8 +515,9 @@ code.highlighter-rouge {
 }
 
 .chart-label {
+  padding: 4px 0;
   color: var(--ui-text);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .chart-plot {
@@ -536,6 +537,17 @@ code.highlighter-rouge {
 
   &.is-neg {
     border-radius: 4px 0 0 4px;
+  }
+
+  &.is-range {
+    border-radius: 4px;
+  }
+
+  &.is-point {
+    top: 11px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
   }
 
   &.is-hi {
@@ -583,10 +595,6 @@ code.highlighter-rouge {
     position: absolute;
     transform: translateX(-50%);
     white-space: nowrap;
-  }
-
-  span:last-child {
-    transform: translateX(-100%);
   }
 }
 

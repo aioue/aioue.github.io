@@ -85,6 +85,7 @@ Put a kramdown attribute line directly under a Markdown table (no blank line) an
 ```
 
 - Bars: `data-value` (column to plot, 1-based; labels from column 1 or `data-label`), `data-title`, `data-highlight` (rows drawn in the accent, 1-based, comma separated), `data-skip` (rows to leave out), `data-zero` (cell text that counts as 0, e.g. `flat`), `data-sort` (`desc` or `asc`), `data-ref` and `data-ref-label` (dashed reference line), `data-axis-suffix`
+- Ranges: `data-type="range"` takes the bar attributes; `2.5-5.7 s` draws from 2.5 to 5.7, `<0.5 s` from 0, one number as a dot. Leave total rows out with `data-skip`
 - Meters: `data-type="meter"` with `data-used`, `data-total` and `data-unit`
 - Rows whose plotted cell has no number are left out. Highlight only the row the paragraph is about; the rest stay grey. Value labels show the cell text as written
 
