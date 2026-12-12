@@ -3,7 +3,7 @@ layout: post
 title: Teaching an LLM to tune idle power on a DeskMini
 description: "One BIOS change per reboot, measured at a Zigbee plug, saved only 2-3 W from a 26 W baseline. pcie_aspm=force and PM L1 SS made no measurable difference."
 date: '2026-07-22 23:15:00'
-last_modified_at: '2026-08-09'
+last_modified_at: '2026-12-12'
 tags: [proxmox, bios, homelab, power, llm, cursor]
 hidden: false
 ---
@@ -34,6 +34,7 @@ Load-gated v2 rows (the ones worth trusting):
 | + CPPC Enabled | 25.9 W |
 | + DF Cstates Enabled | 25.7 W |
 | PM L1 SS (separate A/B) | ~0 W vs noise |
+{: .chart data-value="2" data-skip="5" data-highlight="2" data-ref="26" data-ref-label="first good scripted baseline, ~26 W" data-axis-suffix=" W" data-title="Idle power at the plug"}
 
 ## What didn't pay off
 

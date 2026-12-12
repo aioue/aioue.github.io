@@ -3,7 +3,7 @@ layout: post
 title: "llama.cpp on a Vega 7 iGPU: the GPU won, the tuning knobs did not"
 description: "Full Vulkan offload doubled decode speed and cut answer time by a third. The best synthetic tweak, +7.7%, was slower in real serving."
 date: '2026-10-19T05:20:00+01:00'
-last_modified_at: '2026-10-19'
+last_modified_at: '2026-12-12'
 tags: [llama.cpp, vulkan, amd, igpu, homelab, benchmark]
 hidden: false
 ---
@@ -30,6 +30,7 @@ Qwen3 4B (Q4_K_M), measured two ways. The HTTP numbers are the honest ones: a pr
 |------|-----------:|------------:|
 | CPU only, 12 threads | 3.52 | 25.9 / 26.4 s |
 | Vulkan, all layers | 6.99 | 16.98 s |
+{: .chart data-value="2" data-highlight="2" data-title="Decode, tokens per second"}
 
 Twice the tokens, a third less waiting. The `llama-bench` decode number and the served number agree closely (6.6 to 7.0 t/s), which is worth knowing: on this box the server adds little to per-token cost.
 
@@ -59,6 +60,7 @@ The 9B decodes at the same speed as the 4B. On a shared-memory iGPU, decode is b
 | `ctx 8192` | 6.51 | flat |
 | prefer host memory | 6.47 | -1.7% |
 | KV cache q8_0 at depth 8064 | 6.41 | -2.6% |
+{: .chart data-value="3" data-zero="flat" data-sort="desc" data-highlight="2" data-axis-suffix="%" data-title="Decode speed change against baseline"}
 
 KV depth made no difference at all: depth 4096 and depth 8064 landed within noise of each other, and context length moved nothing.
 

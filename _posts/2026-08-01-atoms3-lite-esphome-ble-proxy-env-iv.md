@@ -3,7 +3,7 @@ layout: post
 title: 'AtomS3 Lite + ENV IV: ESPHome BLE proxy and room sensors in one box'
 description: "A ~£15 AtomS3 Lite and ENV IV run an ESPHome BLE proxy for Pax fans and report room climate every five minutes, using 42.6% of RAM and 75.1% of flash."
 date: '2026-08-01 11:00:00'
-last_modified_at: '2026-08-09'
+last_modified_at: '2026-12-12'
 tags: [esphome, home-assistant, bluetooth, homelab, m5stack]
 hidden: false
 ---
@@ -81,6 +81,12 @@ Compiled with ESPHome `2026.7.3`, ESP-IDF `5.5.5`, project version `1.1.1`:
 RAM:   [====      ]  42.6% (used 145515 bytes from 341760 bytes)
 Flash: [========  ]  75.1% (used 1377767 bytes from 1835008 bytes)
 ```
+
+| Memory | Used | Total |
+|--------|-----:|------:|
+| RAM | 145,515 | 341,760 |
+| Flash | 1,377,767 | 1,835,008 |
+{: .chart data-type="meter" data-used="2" data-total="3" data-unit="bytes" data-highlight="2" data-title="RAM and flash used"}
 
 That leaves headroom for three BLE `connection_slots` (Pax may hold active GATT sessions), Wi-Fi, captive portal fallback, and the LED/env scripts. I stayed at `connection_slots: 3`: each costs roughly 1 KB RAM, and Wi-Fi proxies rarely need more unless you saturate connections.
 
