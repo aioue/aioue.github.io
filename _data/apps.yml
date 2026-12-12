@@ -10,3 +10,8 @@
   repo: https://github.com/aioue/ab-switcher
   image: https://aioue.net/ab-switcher/docs/screenshot.png
   description: "Compare mixes in the browser: synced playback, instant A/B switching, loudness match, blind mode and spectrum views. One HTML file."
+- name: Motorcycle parking in Norwich
+  url: https://aioue.net/motorcycle-parking-norwich/
+  repo: https://github.com/aioue/motorcycle-parking-norwich
+  image: /ext/apps/motorcycle-parking-norwich.jpg
+  description: Full-screen map of motorcycle parking in Norwich, live from OpenStreetMap, with spaces and cost for each spot. Anyone can fix or add a spot in OpenStreetMap.
