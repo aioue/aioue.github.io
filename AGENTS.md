@@ -141,7 +141,7 @@ CI runs `script/check-image-metadata.sh` on every push/PR - commits with metadat
 - Header tabs (Notes, Apps, About) and the theme toggle are in `_includes/nav-items.html`; footer is `_includes/footer.html`
 - Dates read "1st Oct" through `_includes/date-ordinal.html`; home rows show reading time under the date. Post headers (`_layouts/post.html`) show date, "updated" only when `last_modified_at` differs from the publish day, reading time, Edit on GitHub, then tags
 - Apps page (`apps.markdown`) reads `_data/apps.yml`; thumbnails hosted here go in `ext/apps/` (metadata stripped)
-- Type is Geist with Geist Mono for code and dates, loaded from Google Fonts in `_includes/head.html`. Header, footer and list colours are the `--ui-*` custom properties in `assets/main.scss`, set for forced light, forced dark and the system setting
+- Type is Geist with Geist Mono for code and dates, loaded from Google Fonts in `_includes/head.html`. Body text is weight 400 with greyscale font smoothing (set on `body`), so dark mode does not render heavy. Header, footer and list colours are the `--ui-*` custom properties in `assets/main.scss`, set for forced light, forced dark and the system setting
 - Google Analytics: GA4 (G-QXZ0K52W9G) via custom `_includes/head.html`
 - Comments: Utterances (GitHub issues-based) via custom `_layouts/post.html`
 - Social link: GitHub profile (aioue)

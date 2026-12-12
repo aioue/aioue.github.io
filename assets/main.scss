@@ -63,6 +63,12 @@ body,
   font-family: $geist-stack;
 }
 
+// Greyscale smoothing: macOS draws light-on-dark text heavy with the default.
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 code,
 pre,
 .highlight,
